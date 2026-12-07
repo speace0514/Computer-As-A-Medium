@@ -156,6 +156,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 752ca85f206f14146942c3fcafbdd492, type: 3}
   - {fileID: 8300000, guid: 86237706879f3c44db594d2c5cb1f7b3, type: 3}
   - {fileID: 8300000, guid: 4f00d75b3733acd4dad3e9b6ec743a1a, type: 3}
+  - {fileID: 8300000, guid: 500253b6cc4deee4ab35c6307ed77b74, type: 3}
+  - {fileID: 8300000, guid: 6477bfe25dafd6f4c93d5654a658270f, type: 3}
   playerPrefab: {fileID: 6465214131589529892, guid: 2946f3eb6029d8a40b20e03adb96e4fa, type: 3}
   enemyOnePrefab: {fileID: 8729755512266785908, guid: 57d7aa5182902e24cb707961f14f52d5, type: 3}
   cloudPrefab: {fileID: 8901978872678414076, guid: 14dd4fa52784c904e83c0650f3eea560, type: 3}

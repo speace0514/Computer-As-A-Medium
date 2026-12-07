@@ -8,7 +8,8 @@ public class Enemy : MonoBehaviour
     public GameObject explosionPrefab;
     public bool isEnemy = true;
     public bool hasDespawn;
-    public float timer; 
+    public float timer;
+    public float health;
 
     
     private GameManager gameManager;
@@ -52,10 +53,15 @@ public class Enemy : MonoBehaviour
             else if (whatDidIHit.tag == "Weapons")
             {
                 Destroy(whatDidIHit.gameObject);
-                Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-                gameManager.AddScore(5);
-                gameManager.PlaySound(2);
-                Destroy(this.gameObject);
+                health -= 25f;
+                gameManager.PlaySound(3);
+                if (health <= 0)
+                {
+                    Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+                    gameManager.AddScore(5);
+                    gameManager.PlaySound(2);
+                    Destroy(this.gameObject);
+                }
             }
         }
         else

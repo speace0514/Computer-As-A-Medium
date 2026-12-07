@@ -190,3 +190,4 @@ MonoBehaviour:
   isEnemy: 1
   hasDespawn: 0
   timer: 0
+  health: 100
