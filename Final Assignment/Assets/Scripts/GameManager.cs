@@ -24,6 +24,8 @@ public class GameManager : MonoBehaviour
     public float horizontalScreenSize;
     public float verticalScreenSize;
 
+    private bool spawning = true;
+
     public int score;
 
     // Start is called before the first frame update
@@ -63,7 +65,7 @@ public class GameManager : MonoBehaviour
 
     IEnumerator CreateEnemy()
     {
-        while (true)
+        while (spawning)
         {
             yield return RandomWait(1.5f, 2.5f);
             GameObject enemy = Instantiate(enemyOnePrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * 0.9f, verticalScreenSize, 0), Quaternion.Euler(180, 0, 0));
@@ -71,7 +73,7 @@ public class GameManager : MonoBehaviour
     }
     IEnumerator CreateCoin()
     {
-        while (true)
+        while (spawning)
         {
             yield return RandomWait(2f, 6f);
             GameObject coin = Instantiate(coinPrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * 0.9f, Random.Range(-verticalScreenSize, verticalScreenSize) * 0.9f, 0), Quaternion.Euler(0, 0, 0));
@@ -79,7 +81,7 @@ public class GameManager : MonoBehaviour
     }
     IEnumerator CreatePowerup()
     {
-        while (true)
+        while (spawning)
         {
             yield return RandomWait(10f, 18f);
             GameObject powerup = Instantiate(powerupPrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * 0.9f, Random.Range(-verticalScreenSize, verticalScreenSize) * 0.9f, 0), Quaternion.Euler(0, 0, 0));
@@ -108,6 +110,15 @@ public class GameManager : MonoBehaviour
     {
         float timer = Random.Range(minWait, maxWait);
         yield return new WaitForSeconds(timer);
+    }
+
+    public IEnumerator EndGame(bool win)
+    {
+        if (win)
+        {
+            spawning = false;
+            yield return new WaitForSeconds(3f);
+        }
     }
 }
 

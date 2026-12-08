@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+
 using System;
 
 public class PlayerController : MonoBehaviour
@@ -20,8 +22,9 @@ public class PlayerController : MonoBehaviour
     private float staminaDrain = 35f;
     private float staminaRegen = 20f;
     private float staminaRegenTimer;
-    public float stamina = 100f;
-
+    private float stamina = 100f;
+    private float displayedStamina;
+    public Image staminaFill;
 
     public GameObject bulletPrefab;
     public GameObject explosionPrefab;
@@ -36,8 +39,10 @@ public class PlayerController : MonoBehaviour
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         lives = 3;
         speed = 5.0f;
+        displayedStamina = stamina;
         gameManager.ChangeLivesText(lives);
         shieldPrefab.SetActive(false);
+        staminaFill = GameObject.Find("StaminaFill").GetComponent<Image>();
     }
 
     // Update is called once per frame
@@ -45,7 +50,7 @@ public class PlayerController : MonoBehaviour
     {
         Movement();
         Shooting();
-        Debug.Log(stamina);
+        StaminaDisplay();
     }
 
     public void LoseALife()
@@ -151,6 +156,17 @@ public class PlayerController : MonoBehaviour
         {
             transform.Translate(new Vector3(transform.position.x * -2, 0, 0));
         }
+    }
+
+    void StaminaDisplay()
+    {
+        displayedStamina = Mathf.Lerp(
+        displayedStamina,
+        stamina,
+        5f * Time.deltaTime
+        );
+
+        staminaFill.fillAmount = displayedStamina / 100;
     }
     public void PowerUp()
     {
