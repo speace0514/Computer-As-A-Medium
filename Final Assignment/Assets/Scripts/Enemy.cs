@@ -8,17 +8,18 @@ public class Enemy : MonoBehaviour
     public GameObject explosionPrefab;
     public bool isEnemy = true;
     public bool hasDespawn;
-    public float timer; 
+    public float timer;
+    public float health;
 
     
     private GameManager gameManager;
-    private GameObject player;
+    private PlayerController player;
 
     // Start is called before the first frame update
     void Start()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-        player = GameObject.Find("Player(Clone)").GetComponent<GameObject>();
+        player = GameObject.Find("Player(Clone)").GetComponent<PlayerController>();
     }
 
     // Update is called once per frame
@@ -41,29 +42,47 @@ public class Enemy : MonoBehaviour
         {
             if (whatDidIHit.tag == "Player")
             {
-                whatDidIHit.GetComponent<PlayerController>().LoseALife();
-                Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-                Destroy(this.gameObject);
+                if (whatDidIHit.GetComponent<PlayerController>().invincible == false)
+                {
+                    whatDidIHit.GetComponent<PlayerController>().LoseALife();
+                    Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+                    gameManager.PlaySound(2);
+                    Destroy(this.gameObject);
+                }
             }
             else if (whatDidIHit.tag == "Weapons")
             {
                 Destroy(whatDidIHit.gameObject);
-                Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-                gameManager.AddScore(5);
-                Destroy(this.gameObject);
+                health -= 25f;
+                gameManager.PlaySound(3);
+                if (health <= 0)
+                {
+                    Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+                    gameManager.AddScore(5);
+                    gameManager.PlaySound(2);
+                    Destroy(this.gameObject);
+                }
             }
         }
         else
         {
-            if (this.gameObject.tag == "Coin" && whatDidIHit.tag == "Player")
+            if (this.gameObject.tag == "Coin" && (whatDidIHit.tag == "Player" || whatDidIHit.tag == "Weapons"))
             {
                 gameManager.AddScore(1);
                 Destroy(this.gameObject);
+                if (whatDidIHit.tag == "Weapons")
+                {
+                    Destroy(whatDidIHit.gameObject);
+                }
             }
-            else if (this.gameObject.tag == "Powerup" && whatDidIHit.tag == "Player")
+            else if (this.gameObject.tag == "Powerup" && (whatDidIHit.tag == "Player" || whatDidIHit.tag == "Weapons"))
             {
-                
+                player.PowerUp();
                 Destroy(this.gameObject);
+                if (whatDidIHit.tag == "Weapons")
+                {
+                    Destroy(whatDidIHit.gameObject);
+                }
             }
         }
     }

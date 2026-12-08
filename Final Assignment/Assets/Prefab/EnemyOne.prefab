@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -3251071419775156180}
   m_Layer: 0
   m_Name: EnemyOne
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -190,3 +190,4 @@ MonoBehaviour:
   isEnemy: 1
   hasDespawn: 0
   timer: 0
+  health: 100

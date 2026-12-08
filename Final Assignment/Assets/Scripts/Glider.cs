@@ -14,6 +14,7 @@ public class Glider : MonoBehaviour
     void Start()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        speed *= Random.Range(.8f, 1.5f);
     }
 
     // Update is called once per frame
@@ -22,13 +23,19 @@ public class Glider : MonoBehaviour
         if (goingUp)
         {
             transform.Translate(Vector3.up * speed * Time.deltaTime);
-        } else if (goingUp == false)
+        } 
+        else if (goingUp == false)
         {
             transform.Translate(Vector3.down * speed * Time.deltaTime);
         }
 
         if (transform.position.y >= gameManager.verticalScreenSize * 1.25f || transform.position.y <= -gameManager.verticalScreenSize * 1.25f)
         {
+            if (this.gameObject.tag == "Enemy")
+            {
+                GameObject.Find("Player(Clone)").GetComponent<PlayerController>().LoseALife();
+                gameManager.PlaySound(2);
+            }
             Destroy(this.gameObject);
         }
     }
