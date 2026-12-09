@@ -31,7 +31,7 @@ public class Glider : MonoBehaviour
 
         if (transform.position.y >= gameManager.verticalScreenSize * 1.25f || transform.position.y <= -gameManager.verticalScreenSize * 1.25f)
         {
-            if (this.gameObject.tag == "Enemy")
+            if (this.gameObject.tag == "Enemy" && GameObject.Find("Player(Clone)") != null)
             {
                 GameObject.Find("Player(Clone)").GetComponent<PlayerController>().LoseALife();
                 gameManager.PlaySound(2);

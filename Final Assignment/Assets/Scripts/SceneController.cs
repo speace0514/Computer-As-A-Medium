@@ -16,21 +16,21 @@ public class SceneController : MonoBehaviour
     {
         
     }
-    public void LoadTitleScreen()
+    public static void LoadTitleScreen()
     {
         SceneManager.LoadScene("TitleScreen");
     }
 
-    public void LoadWinScreen()
+    public static void LoadWinScreen()
     {
         SceneManager.LoadScene("WinScreen");
     }
 
-    public void LoadLoseScreen()
+    public static void LoadLoseScreen()
     {
         SceneManager.LoadScene("LoseScreen");
     }
-    public void LoadGameScreen()
+    public static void LoadGameScreen()
     {
         SceneManager.LoadScene("Game");
     }

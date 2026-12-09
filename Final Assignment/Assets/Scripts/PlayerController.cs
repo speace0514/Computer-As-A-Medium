@@ -14,6 +14,7 @@ public class PlayerController : MonoBehaviour
     private bool hasShield = false;
     private bool isSprinting = false;
     private bool isStaminaRegen = false;
+    public bool canMove = true;
 
     private GameManager gameManager;
 
@@ -29,6 +30,7 @@ public class PlayerController : MonoBehaviour
     public GameObject bulletPrefab;
     public GameObject explosionPrefab;
     public GameObject shieldPrefab;
+    public GameObject dashPrefab;
     private int whichPowerup = 4;
     [SerializeField] private float verticalScreenLimitUp;
     [SerializeField] private float verticalScreenLimitDown;
@@ -42,6 +44,7 @@ public class PlayerController : MonoBehaviour
         displayedStamina = stamina;
         gameManager.ChangeLivesText(lives);
         shieldPrefab.SetActive(false);
+        dashPrefab.SetActive(false);
         staminaFill = GameObject.Find("StaminaFill").GetComponent<Image>();
     }
 
@@ -55,8 +58,6 @@ public class PlayerController : MonoBehaviour
 
     public void LoseALife()
     {
-        //lives = lives - 1;
-        //lives -= 1;
         if (hasShield)
         {
             hasShield = false;
@@ -72,8 +73,7 @@ public class PlayerController : MonoBehaviour
         if (lives == 0)
         {
             Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-            gameManager.PlaySound(2);
-            Destroy(this.gameObject);
+            gameManager.StartLoseSequence();
         }
     }
     IEnumerator InvincibleOff()
@@ -120,14 +120,18 @@ public class PlayerController : MonoBehaviour
         float horizontalScreenSize = gameManager.horizontalScreenSize;
         float verticalScreenSize = gameManager.verticalScreenSize;
         //checks if shift is being held and there is enough stamina to sprint and makes you sprint
+        if (!canMove)
+            return;
         if (stamina > 0 && Input.GetKey(KeyCode.LeftShift) == true)
         {
             isSprinting = true;
             stamina -= staminaDrain * Time.deltaTime;
+            dashPrefab.SetActive(true);
         }
         else
         {
             isSprinting = false;
+            dashPrefab.SetActive(false);
         }
         //If you lift shift, it starts a coroutine
         if (Input.GetKeyUp(KeyCode.LeftShift) || isStaminaRegen)

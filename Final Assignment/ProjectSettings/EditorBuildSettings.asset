@@ -11,4 +11,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Game.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Scenes/WinScreen.unity
+    guid: d7831bc842bdcd243a20eba3d3cf3dab
+  - enabled: 1
+    path: Assets/Scenes/LoseScreen.unity
+    guid: 5b15adf262c49e64db2e733dd0dc8005
   m_configObjects: {}

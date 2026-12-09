@@ -19,6 +19,7 @@ public class Enemy : MonoBehaviour
     void Start()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        if (GameObject.Find("Player(Clone)") != null)
         player = GameObject.Find("Player(Clone)").GetComponent<PlayerController>();
     }
 
@@ -34,6 +35,12 @@ public class Enemy : MonoBehaviour
             }
         }
     }
+    public void Die()
+    {
+        Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+        gameManager.PlaySound(2);
+        Destroy(this.gameObject);
+    }
 
     private void OnTriggerEnter2D(Collider2D whatDidIHit)
     {
@@ -45,22 +52,19 @@ public class Enemy : MonoBehaviour
                 if (whatDidIHit.GetComponent<PlayerController>().invincible == false)
                 {
                     whatDidIHit.GetComponent<PlayerController>().LoseALife();
-                    Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-                    gameManager.PlaySound(2);
-                    Destroy(this.gameObject);
+                    Die();
                 }
             }
             else if (whatDidIHit.tag == "Weapons")
             {
                 Destroy(whatDidIHit.gameObject);
                 health -= 25f;
+                transform.Translate(Vector3.down * .2f);
                 gameManager.PlaySound(3);
                 if (health <= 0)
                 {
-                    Instantiate(explosionPrefab, transform.position, Quaternion.identity);
                     gameManager.AddScore(5);
-                    gameManager.PlaySound(2);
-                    Destroy(this.gameObject);
+                    Die();
                 }
             }
         }

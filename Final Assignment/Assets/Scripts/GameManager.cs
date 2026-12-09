@@ -16,7 +16,9 @@ public class GameManager : MonoBehaviour
     public GameObject cloudPrefab;
     public GameObject coinPrefab;
     public GameObject powerupPrefab;
-    
+    private PlayerController player;
+    private GameObject playerObject;
+    [SerializeField] private CanvasGroup startMessage;
 
     public TextMeshProUGUI livesText;
     public TextMeshProUGUI scoreText;
@@ -34,14 +36,13 @@ public class GameManager : MonoBehaviour
         if (SceneManager.GetActiveScene().name == "Game")
         {
             horizontalScreenSize = 10f;
-            verticalScreenSize = 6f;
+            verticalScreenSize = 7f;
             score = 0;
             scoreText.text = "Score: " + score;
-            Instantiate(playerPrefab, transform.position, Quaternion.identity);
+            playerObject = Instantiate(playerPrefab, transform.position, Quaternion.identity);
+            player = playerObject.GetComponent<PlayerController>();
             CreateSky();
-            StartCoroutine(CreateEnemy());
-            StartCoroutine(CreateCoin());
-            StartCoroutine(CreatePowerup());
+            StartCoroutine(BeginGame());
         }
     }
 
@@ -63,28 +64,44 @@ public class GameManager : MonoBehaviour
         audioSource.PlayOneShot(sounds[soundNumber]);
     }
 
+    IEnumerator BeginGame()
+    {
+        startMessage.alpha = 1f;
+
+        yield return new WaitForSeconds(2f);
+
+        while (startMessage.alpha > 0)
+        {
+            startMessage.alpha -= Time.deltaTime * 2f;
+            yield return null;
+        }
+        StartCoroutine(CreateEnemy());
+        StartCoroutine(CreateCoin());
+        StartCoroutine(CreatePowerup());
+    }
+
     IEnumerator CreateEnemy()
     {
         while (spawning)
         {
+            GameObject enemy = Instantiate(enemyOnePrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * 0.9f, 8.5f, 0), Quaternion.Euler(180, 0, 0));
             yield return RandomWait(1.5f, 2.5f);
-            GameObject enemy = Instantiate(enemyOnePrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * 0.9f, verticalScreenSize, 0), Quaternion.Euler(180, 0, 0));
         }
     }
     IEnumerator CreateCoin()
     {
         while (spawning)
         {
-            yield return RandomWait(2f, 6f);
             GameObject coin = Instantiate(coinPrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * 0.9f, Random.Range(-verticalScreenSize, verticalScreenSize) * 0.9f, 0), Quaternion.Euler(0, 0, 0));
+            yield return RandomWait(2f, 6f);
         }
     }
     IEnumerator CreatePowerup()
     {
         while (spawning)
         {
-            yield return RandomWait(10f, 18f);
             GameObject powerup = Instantiate(powerupPrefab, new Vector3(Random.Range(-horizontalScreenSize, horizontalScreenSize) * 0.9f, Random.Range(-verticalScreenSize, verticalScreenSize) * 0.9f, 0), Quaternion.Euler(0, 0, 0));
+            yield return RandomWait(10f, 18f);
         }
     }
 
@@ -100,6 +117,10 @@ public class GameManager : MonoBehaviour
     {
         score = score + earnedScore;
         scoreText.text = "Score: " + score;
+        if (score >= 100)
+        {
+            StartCoroutine(EndGame(true));
+        }
     }
 
     public void ChangeLivesText (int currentLives)
@@ -111,13 +132,40 @@ public class GameManager : MonoBehaviour
         float timer = Random.Range(minWait, maxWait);
         yield return new WaitForSeconds(timer);
     }
+    public void StartLoseSequence()
+    {
+        StartCoroutine(EndGame(false));
+    }
 
     public IEnumerator EndGame(bool win)
     {
         if (win)
         {
             spawning = false;
+            player.canMove = false;
+            Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+
+            foreach (Enemy enemy in enemies)
+            {
+                enemy.Die();
+            }
             yield return new WaitForSeconds(3f);
+            SceneController.LoadWinScreen();
+        }
+        else
+        {
+            PlaySound(2);
+            Destroy(player.gameObject);
+            Debug.Log("Lose coroutine started");
+            yield return new WaitForSeconds(3f);
+            Debug.Log("Finished waiting");
+
+            yield return null;
+
+            Debug.Log("Passed another frame");
+
+            Debug.Log("Load Lose Screen");
+            SceneController.LoadLoseScreen();
         }
     }
 }
